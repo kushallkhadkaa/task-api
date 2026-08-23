@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - Simple CRUD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+    
+    <!-- Form to Create or Update Task -->
+    <div class="form-container">
+      <h2 id="formTitle">Add New Task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input type="text" id="title" placeholder="Enter task title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="Enter task description" rows="3"></textarea>
+        </div>
+
+        <div class="form-group-checkbox">
+          <label>
+            <input type="checkbox" id="completed">
+            Completed
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">Add Task</button>
+          <button type="button" id="cancelBtn" style="display: none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <span>Filter:</span>
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <div class="tasks-container">
+      <h2>Tasks</h2>
+      <div id="loading" style="display: none;">Loading tasks...</div>
+      <div id="emptyMessage" style="display: none;">No tasks found.</div>
+      <div id="taskList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
